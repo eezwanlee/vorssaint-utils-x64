@@ -1,0 +1,14 @@
+name: Build Intel
+on: [push]
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build
+        run: swift build -c release
+      - name: Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Vorssaint-App
+          path: .build/release/
