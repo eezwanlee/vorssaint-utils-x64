@@ -1,5 +1,7 @@
 name: Build Mac Intel
-on: [push]
+on: 
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-13
